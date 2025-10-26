@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Аптека "ЗДОРОВО ЖИТЬ"</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <img src="https://png.pngtree.com/png-vector/20190315/ourmid/pngtree-happy-health-logo-png-image_847347.jpg" alt="Аптека" height="50">
+                <div>
+                    <h1>Аптека "ЗДОРОВО ЖИТЬ"</h1>
+                    <p>Ваше здоровье — наша забота</p>
+                </div>
+            </div>
+            
+            <div class="cart-btn" onclick="toggleCart()">
+                <span>🛒 Корзина</span>
+                <span class="cart-count">0</span>
+            </div>
+        </div>
+    </header>
+
+    <nav class="nav">
+        <div class="container">
+            <a href="#all" class="nav-btn active">Все товары</a>
+            <a href="#Лекарства" class="nav-btn">Лекарства</a>
+            <a href="#Витамины" class="nav-btn">Витамины</a>
+            <a href="#Медтехника" class="nav-btn">Медтехника</a>
+            <a href="#Гигиена" class="nav-btn">Гигиена</a>
+        </div>
+    </nav>
+
+    <div class="banner">
+        <div class="container">
+            <h2>Закажи нужные товары прямо сейчас</h2>
+        </div>
+    </div>
+
+    <div class="container main">
+        <aside class="filters">
+            <h3>Фильтры</h3>
+            
+            <div class="filter-group">
+                <h4>Цена, руб.</h4>
+                <div class="price-filter">
+                    <input type="number" placeholder="от" id="priceFrom">
+                    <span>-</span>
+                    <input type="number" placeholder="до" id="priceTo">
+                    <button onclick="applyPriceFilter()">Применить</button>
+                </div>
+            </div>
+            
+            <button class="reset-btn" onclick="resetFilters()">Сбросить фильтры</button>
+        </aside>
+
+        <main class="products">
+            <div class="products-header">
+                <h2 id="current-category">Все товары</h2>
+                <span id="products-count">товаров</span>
+            </div>
+
+            <div class="products-grid">
+                <div class="product" data-category="Лекарства" data-price="999">
+                    <img src="https://static3.asna.ru/imgprx/ciO8Q7T8Ia1cT6XG6cwQiVRQ2r4uddSJG_lFTVvHpK8/rs:fill:198::0/dpr:1.5/g:no/aHR0cHM6Ly9pbWdzLmFzbmEucnUvaWJsb2NrLzBlMC8wZTBiOTcwZGRlN2U0MjIzZmFiYTQ1NmIwZmUyMGEwOS81NmVhMTA5ZGViNDgxODQ0NjJhYmY4YjBhMmRjOTAyYi5qcGc.jpg?12" alt="Слабилен">
+                    <h3>Слабилен от запора 15мл</h3>
+                    <div class="price">999 ₽</div>
+                    <button class="add-to-cart" onclick="addToCart(this)">В корзину</button>
+                </div>
+
+                <div class="product" data-category="Лекарства" data-price="1500">
+                    <img src="https://static3.asna.ru/imgprx/5pPDC0Uo2lGnMb9BL59SggIPRr6ykx_7TQvJ4u8DkEc/rs:fill:198::0/dpr:1.5/g:no/aHR0cHM6Ly9pbWdzLmFzbmEucnUvaWJsb2NrL2NlMi9jZTIyNTIwYzkxMjVkY2Q0MTIwNGI3ZDgzZjI3YWNkYS9mZTVlMjVkOTgzZTNmMTA5ZDE4ZTQ4NzFkMDI2MGM5NS5qcGc.jpg?12" alt="Микролакс">
+                    <h3>Микролакс раствор</h3>
+                    <div class="price">1500 ₽</div>
+                    <button class="add-to-cart" onclick="addToCart(this)">В корзину</button>
+                </div>
+
+                <div class="product" data-category="Лекарства" data-price="500">
+                    <img src="https://static3.asna.ru/imgprx/-8ifFr-qiyMJFQAIi-gbgGbMbUjmyCYtOswPPYpLBEI/rs:fill:198::0/dpr:1.5/g:no/aHR0cHM6Ly9pbWdzLmFzbmEucnUvaWJsb2NrL2ZjNC9mYzQ2YTgyYzgxNzU2OGY1NmRmOTkzYjc0OWEyNjM5OS9jODZlOTRhOWU0MmRmMzBiNDEyMThkMjMwNWI5OGY5NC5qcGc.jpg?12" alt="Терафлю">
+                    <h3>Терафлю для приема внутрь</h3>
+                    <div class="price">500 ₽</div>
+                    <button class="add-to-cart" onclick="addToCart(this)">В корзину</button>
+                </div>
+
+                <div class="product" data-category="Лекарства" data-price="3500">
+                    <img src="https://static3.asna.ru/imgprx/3AhlW7remR9hix4h-G_6TiSwUBFNFSeKUouuSzhYR0I/rs:fill:198::0/dpr:1.5/g:no/aHR0cHM6Ly9pbWdzLmFzbmEucnUvaWJsb2NrLzY1MC82NTBlMDZmNTJmZTc1NzA3NzZjOWIwMGUzYjYzYjNjYi84OGU4M2RlMDVhMWNlNTg1NWMyYTM1MjJkYTE2ODg2YS5qcGc.jpg?12" alt="Терафлекс">
+                    <h3>Терафлекс 20 шт</h3>
+                    <div class="price">3500 ₽</div>
+                    <button class="add-to-cart" onclick="addToCart(this)">В корзину</button>
+                </div>
+                <div class="product" data-category="Витамины" data-price="799">
+                    <img src="https://static3.asna.ru/imgprx/z0Kvs93pVfGgNpN2RxmTlapaUvsn54jl5G73n9dUq64/rs:fill:204::0/dpr:1.5/g:no/aHR0cHM6Ly9pbWdzLmFzbmEucnUvaWJsb2NrLzdkNi83ZDZhZDRjYjc0OTViOWQ5ZmI4MWYxODE1NzkwYjE1MS84NzAyOTUzLmpwZw.jpg?12" alt="Солгар">
+                    <h3>Солгар жир печени трески</h3>
+                    <div class="price">799 ₽</div>
+                    <button class="add-to-cart" onclick="addToCart(this)">В корзину</button>
+                </div>
+                <div class="product" data-category="Медтехника" data-price="1599">
+                    <img src="https://static3.asna.ru/imgprx/xiv3t-VmTQKjmscR4zYUpLlYeNM3DpV-qrevZfVgEpo/rs:fill:204::0/dpr:1.5/g:no/aHR0cHM6Ly9pbWdzLmFzbmEucnUvaWJsb2NrLzJjNy8yYzdkODM0NGZhZTY2ZmQzZjkzNjBhOTdmZDk3ZGE3Mi9kOGViMTU1OWQ0ZmZlNDM1ZjczMzFlNTZiMWJlNmZkZS5qcGc.jpg?12" alt="Подушка">
+                    <h3>Подушка Фоста с вырезом</h3>
+                    <div class="price">1599 ₽</div>
+                    <button class="add-to-cart" onclick="addToCart(this)">В корзину</button>
+                </div>
+                <div class="product" data-category="Гигиена" data-price="339">
+                    <img src="https://static3.asna.ru/imgprx/uuBhWJ56yoGxQet3QkO9PRnuCfik907BiYZYrNeuDec/rs:fill:204::0/dpr:1.5/g:no/aHR0cHM6Ly9pbWdzLmFzbmEucnUvaWJsb2NrLzUxZi81MWY2MmI3ZWVmNzQyMTZlMTBkMTk4NTgyYTRlNGEyMS8wMjZlMTM3ZWMzYTQ3NmY5N2ZjMDFhZmU0ZDI3ZWE5OS5qcGc.jpg?12" alt="Velvet">
+                    <h3>Средство для депиляции Velvet</h3>
+                    <div class="price">339 ₽</div>
+                    <button class="add-to-cart" onclick="addToCart(this)">В корзину</button>
+                </div>
+
+            </div>
+        </main>
+    </div>
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+            <div class="cart-header">
+                <h3>🛒 Корзина</h3>
+                <button class="close-cart" onclick="toggleCart()">×</button>
+            </div>
+            <div class="cart-items" id="cartItems">
+                <p class="empty-cart">Корзина пуста</p>
+            </div>
+            <div class="cart-total">
+                Итого: <span id="cartTotal">0</span> ₽
+            </div>
+            <div class="contact-form">
+                <h4>Контактные данные для заказа</h4>
+                <div class="form-group">
+                    <input type="text" id="firstName" placeholder="Имя" required>
+                    <input type="text" id="lastName" placeholder="Фамилия" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" id="phone" placeholder="Номер телефона" required>
+                </div>
+            </div>
+            <button class="btn-checkout" onclick="checkout()">Оформить заказ</button>
+        </div>
+    </div>
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Аптека "ЗДОРОВО ЖИТЬ"</h3>
+                </div>
+                <div class="footer-section">
+                    <h4>Контакты</h4>
+                    <p>📞 +7 900 000-00-00</p>
+                    <p>📧 apteka@zdorovo.ru</p>
+                    <p>📍 Москва, ул. Здоровья, 1</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Время работы</h4>
+                    <p>Пн-Пт: 8:00-22:00</p>
+                    <p>Сб-Вс: 9:00-21:00</p>
+                    <p>Доставка: круглосуточно</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Мы в соцсетях</h4>
+                    <div class="social-links">
+                        <a href="#">ВКонтакте</a>
+                        <a href="#">Телеграм</a>
+                        <a href="#">WhatsApp</a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Аптека "ЗДОРОВО ЖИТЬ". Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
